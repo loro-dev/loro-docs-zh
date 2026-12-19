@@ -2,3 +2,5 @@
 node_modules
 .DS_Store
 .vercel
+.open-next
+.wrangler
