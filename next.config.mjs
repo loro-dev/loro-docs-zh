@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import nextra from "nextra";
 
 const withNextra = nextra({
@@ -10,7 +12,18 @@ const withNextra = nextra({
 
 export default withNextra({
     output: "standalone",
-    webpack(config, { isServer, dev }) {
+    webpack(config, { isServer, dev, webpack }) {
+      // Workers cannot read the Next.js source tree at request time.
+      if (isServer) {
+        const apiFile = fileURLToPath(new URL("./pages/docs/api/js.mdx", import.meta.url));
+        config.plugins.push(new webpack.DefinePlugin({
+          __JS_API_MDX__: webpack.DefinePlugin.runtimeValue(
+            () => JSON.stringify(readFileSync(apiFile, "utf8")),
+            [apiFile]
+          ),
+        }));
+      }
+
       // Use the client static directory in the server bundle and prod mode
       // Fixes `Error occurred prerendering page "/"`
       config.output.webassemblyModuleFilename =
