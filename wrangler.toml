@@ -2,6 +2,9 @@ main = ".open-next/worker.js"
 name = "loro-docs-zh"
 compatibility_date = "2025-03-25"
 compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+routes = [{ pattern = "cn.loro.dev/*", zone_name = "loro.dev" }]
+
 [assets]
 directory = ".open-next/assets"
 binding = "ASSETS"
